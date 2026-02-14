@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day pirutt sayaangg 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd6eb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts animation */
+        .heart-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float-up 15s infinite;
+            opacity: 0;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main content */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            color: #ff1493;
+            text-shadow: 3px 3px 6px rgba(255, 105, 180, 0.3);
+            margin-bottom: 10px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .header .subtitle {
+            font-size: 1.3em;
+            color: #ff69b4;
+            font-style: italic;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Message card */
+        .message-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            margin-bottom: 50px;
+            border: 3px solid #ffb6d9;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .message-card p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #d1477a;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .message-card .signature {
+            text-align: right;
+            font-style: italic;
+            color: #ff69b4;
+            margin-top: 30px;
+            font-size: 1.1em;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Photo gallery */
+        .gallery-section {
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        /* Featured Photo Section */
+        .featured-photo-section {
+            margin-bottom: 60px;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .featured-photo {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.4);
+            background: white;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .featured-photo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 80px rgba(255, 20, 147, 0.5);
+        }
+
+        .featured-photo img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .gallery-header h2 {
+            font-size: 2.5em;
+            color: #ff1493;
+            margin-bottom: 10px;
+        }
+
+        .gallery-header p {
+            color: #ff69b4;
+            font-size: 1.1em;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            transition: all 0.3s ease;
+            animation: scaleIn 0.5s ease-out backwards;
+            background: white;
+            padding: 10px;
+            height: auto;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 20px 50px rgba(255, 20, 147, 0.4);
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            color: #ff69b4;
+            font-size: 1.1em;
+            animation: fadeInUp 1s ease-out 0.9s backwards;
+        }
+
+        .sparkle {
+            display: inline-block;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .message-card {
+                padding: 25px;
+            }
+            
+            .message-card p {
+                font-size: 1em;
+            }
+
+            .featured-photo img {
+                height: 300px;
+            }
+
+            .photo-item img {
+                height: auto;
+            }
+            
+            .photo-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="heart-container" id="heartContainer"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>💕 Happy Valentine's Day, My Lo0veEe!! 💕</h1>
+            <p class="subtitle">To my dearest best friend ✨</p>
+        </div>
+
+        <!-- Photo Gallery -->
+        <div class="gallery-section">
+            <div class="gallery-header">
+                <h2>✨ One of my favorite photos n our memories ✨</h2>
+                <p>Every photo tells a story of our amazing friendship 📸</p>
+            </div>
+
+            <!-- Featured Photo (Foto Pembuka) -->
+            <div class="featured-photo-section">
+                <div class="featured-photo">
+                    <img src="pirut.jpeg" alt="Our Special Moment">
+                </div>
+            </div>
+
+            <div class="photo-grid" id="photoGrid">
+                <!-- CARA GANTI FOTO:
+                     1. Taruh semua foto kamu di folder yang sama dengan file HTML ini
+                     2. Ganti "FOTO1.jpg" dengan nama file foto kamu (contoh: "foto-berdua.jpg")
+                     3. Foto bisa ukuran apa aja (portrait/landscape)
+                     4. Bisa tambah atau kurangi foto sesuai kebutuhan
+                -->
+                
+                <div class="photo-item" style="animation-delay: 0s;">
+                    <img src="smppirut.jpeg" alt="Memory 1">
+                </div>
+                <div class="photo-item" style="animation-delay: 0.1s;">
+                    <img src="k9pirut.jpeg" alt="Memory 2">
+                </div>
+                <div class="photo-item" style="animation-delay: 0.2s;">
+                    <img src="eventsmppirut.jpeg" alt="Memory 3">
+                </div>
+                <div class="photo-item" style="animation-delay: 0.3s;">
+                    <img src="kytpirut.jpeg" alt="Memory 4">
+                </div>
+                <div class="photo-item" style="animation-delay: 0.4s;">
+                    <img src="piarutngaji.jpeg" alt="Memory 5">
+                </div>
+                <div class="photo-item" style="animation-delay: 0.5s;">
+                    <img src="pirutngji.jpeg" alt="Memory 6">
+                </div>
+                
+                <!-- MAU TAMBAH FOTO LAGI? COPY PASTE BLOCK INI:
+                
+                <div class="photo-item" style="animation-delay: 0.6s;">
+                    <img src="FOTO7.jpg" alt="Memory 7">
+                </div>
+                
+                -->
+            </div>
+        </div>
+
+        <!-- Message Card (Penutup) -->
+        <div class="message-card">
+            <p>
+                <strong>My Sweetest Lutfi Rahmadani Firdaus,</strong>
+            </p>
+            <p>
+                Words cannot express how incredibly blessed i feel to have uu in my life bub. U're not just a best friend.. u're the sunshine that brightens my darkest days, the laughter that fills my heart with joy, n the comfort that makes everything feel right.
+            </p>
+            <p>
+                I'm so proud of the amazing person u're sayang, your kindness, your strength, your beautiful soul. Every moment we've shared together has been a treasure that i hold close to my heart. From our endless conversations to our unforgettable adventures, each memory with uu is a precious gift.
+            </p>
+            <p>
+                Thank uuu for being UUU BABEE. Thank uu for being someone i can count on, laugh with, cry with, n share my dreams with. Meeting uuu has been one of the greatest blessings of my life, and i couldn't b happier or more grateful to have a friend like u.
+            </p>
+            <p>
+                U mean the absolute world to me, and i cherish our friendship more than you'll ever know. Here's to many more beautiful memories together! 💝
+            </p>
+            <p class="signature">
+                With all my love and appreciation,<br>
+                Your forever friend 💖
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><span class="sparkle">✨</span> Forever grateful for uu sayanggkuu! <span class="sparkle">✨</span></p>
+            <p>Happy Valentine's Day 2026! 💕</p>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💕';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            
+            document.getElementById('heartContainer').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 20000);
+        }
+
+        // Generate hearts continuously
+        setInterval(createHeart, 500);
+        
+        // Initialize with some hearts
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createHeart, i * 300);
+        }
+    </script>
+</body>
+</html>
